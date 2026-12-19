@@ -70,7 +70,7 @@ export default function Attendance() {
         subtitle={r ? t('{c} · {s} · giờ đón muộn nhất {h}', { c: r.className, s: t(SESSION_LABELS[r.session]), h: r.pickupEnd }) : undefined}
         actions={
           <>
-            <Select className="w-64" value={classId} onChange={(e) => set('classId', e.target.value)}>
+            <Select data-tour="attendance-class" className="w-64" value={classId} onChange={(e) => set('classId', e.target.value)}>
               {active.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.code} · {c.name}
@@ -96,7 +96,7 @@ export default function Attendance() {
       {classId && !r && <Loading />}
       {r && (
         <>
-          <div className="mb-4 flex flex-wrap gap-2">
+          <div data-tour="attendance-states" className="mb-4 flex flex-wrap gap-2">
             <button type="button" onClick={() => setFilter('')}>
               <Badge color={filter === '' ? 'blue' : 'slate'}>
                 {t('Tất cả')} {r.counts.total}
@@ -111,7 +111,7 @@ export default function Attendance() {
             ))}
           </div>
           {!today && <p className="mb-3 text-sm text-amber-700">{t('Đang xem ngày đã qua: chỉ xem, không đón trả.')}</p>}
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <div data-tour="attendance-list" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {r.items
               .filter((i) => (inList(i) || showExtra) && (!filter || i.state === filter))
               .map((i) => (

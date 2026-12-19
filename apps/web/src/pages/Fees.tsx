@@ -19,6 +19,7 @@ export default function Fees() {
     <div>
       <PageHeader title={t('Phí bán trú')} />
       <Tabs
+        tour="fees-tabs"
         value={tab}
         onChange={setTab}
         items={[
@@ -42,7 +43,7 @@ function Debts() {
   const list = useQuery({ queryKey: ['debts', q, all], queryFn: () => api.get<DebtRowDto[]>(`/fees/debts?q=${encodeURIComponent(q)}${all ? '&all=1' : ''}`) });
   const total = (list.data ?? []).reduce((s, r) => s + Math.max(0, r.balance), 0);
   return (
-    <Card>
+    <Card tour="fees-debts">
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <Input className="w-64" placeholder={t('Tìm tên, mã, số điện thoại…')} value={q} onChange={(e) => setQ(e.target.value)} />
         <label className="flex items-center gap-2 text-sm text-slate-600">
@@ -52,7 +53,7 @@ function Debts() {
         <span className="ml-auto text-sm">
           {t('Tổng nợ')}: <b className="font-semibold text-red-700">{fmtVnd(total)}</b>
         </span>
-        <Button variant="outline" size="sm" onClick={() => download('/fees/debts/export', 'cong-no.xlsx').catch((e) => toast(errMsg(e), 'error'))}>
+        <Button data-tour="fees-export" variant="outline" size="sm" onClick={() => download('/fees/debts/export', 'cong-no.xlsx').catch((e) => toast(errMsg(e), 'error'))}>
           {t('Xuất Excel')}
         </Button>
       </div>

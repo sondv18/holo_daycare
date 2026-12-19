@@ -18,6 +18,7 @@ export default function Meals() {
     <div>
       <PageHeader title={t('Suất ăn')} subtitle={t('Số suất tính theo điểm danh và báo nghỉ trước giờ chốt.')} />
       <Tabs
+        tour="meals-tabs"
         value={tab}
         onChange={setTab}
         items={[
@@ -42,7 +43,7 @@ function MealDay() {
       ) : (
         <>
           <div className="grid gap-4 lg:grid-cols-3">
-            <Card title={t('Tổng suất ăn')}>
+            <Card tour="meals-total" title={t('Tổng suất ăn')}>
               <div className="flex gap-6">
                 <div>
                   <div className="text-xs text-slate-500">{t('Bữa trưa')}</div>
@@ -102,7 +103,7 @@ function MealDay() {
               </tbody>
             </table>
           </Card>
-          <Card title={t('Cảnh báo dị ứng')}>
+          <Card tour="meals-allergy" title={t('Cảnh báo dị ứng')}>
             {d.warnings.length === 0 ? (
               <p className="text-sm text-slate-500">{t('Không có trẻ ăn hôm nay có ghi dị ứng.')}</p>
             ) : (

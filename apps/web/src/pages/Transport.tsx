@@ -42,6 +42,7 @@ export default function Transport() {
         actions={
           can('route.manage') ? (
             <Tabs
+              tour="transport-tabs"
               value={tab}
               onChange={setTab}
               items={[
@@ -67,7 +68,7 @@ function Today() {
   if (!q.data.length) return <Empty title={t('Chưa có tuyến xe')}>{t('Bạn chưa được phân công tuyến nào, hoặc trung tâm chưa tạo tuyến.')}</Empty>;
   return (
     <>
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      <div data-tour="transport-trips" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {q.data.map(({ route, trip, expected }) => (
           <Card key={route.id}>
             <div className="flex items-start justify-between gap-2">

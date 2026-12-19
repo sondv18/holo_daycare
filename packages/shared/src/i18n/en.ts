@@ -1070,4 +1070,7 @@ export const EN: Record<string, string> = {
   'Về trường': 'To school',
   'Về nhà': 'To home',
   'Trưa': 'Lunch',
+
+  // Module Hướng dẫn
+  'Hướng dẫn': 'Guide',
 };
