@@ -65,7 +65,12 @@ function Today() {
   const [open, setOpen] = useState<string | null>(null);
   const { busy, run } = useAct();
   if (!q.data) return <Loading />;
-  if (!q.data.length) return <Empty title={t('Chưa có tuyến xe')}>{t('Bạn chưa được phân công tuyến nào, hoặc trung tâm chưa tạo tuyến.')}</Empty>;
+  if (!q.data.length)
+    return (
+      <div data-tour="transport-trips">
+        <Empty title={t('Chưa có tuyến xe')}>{t('Bạn chưa được phân công tuyến nào, hoặc trung tâm chưa tạo tuyến.')}</Empty>
+      </div>
+    );
   return (
     <>
       <div data-tour="transport-trips" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">

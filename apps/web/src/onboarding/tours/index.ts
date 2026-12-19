@@ -248,9 +248,12 @@ const transport: TourDef = {
   perms: ['trip.run'],
   steps: [
     {
+      // Chỉ vào danh sách chuyến (có sau khi tải xong) để bước sau không bị tính là thiếu khi màn còn đang tải
+      target: 'transport-trips',
       route: '/transport',
       title: 'Đưa đón bằng xe',
       body: 'Ba loại chuyến: đón ở trường về trung tâm, đưa về trường, đưa về nhà. Trẻ xuống xe ở trung tâm là đã nhận vào buổi; xuống xe ở nhà phải giao cho người được ủy quyền đón.',
+      side: 'bottom',
     },
     {
       target: 'transport-tabs',
@@ -261,7 +264,6 @@ const transport: TourDef = {
     },
     {
       target: 'transport-trips',
-      optional: true,
       title: 'Chạy chuyến',
       body: 'Lập chuyến rồi đánh dấu từng trẻ lên xe, xuống xe hoặc vắng. Phụ xe chỉ thấy tuyến được phân công.',
       side: 'top',
