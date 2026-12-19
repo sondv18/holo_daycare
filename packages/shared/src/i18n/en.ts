@@ -1064,4 +1064,10 @@ export const EN: Record<string, string> = {
   'Lượt vắng ở điểm đón': 'Missed at stops',
   'Lượt không giao được': 'Not handed over',
   'Cảm ơn quý phụ huynh!': 'Thank you, parents!',
+
+  // Nhãn ngắn
+  'Đón về': 'To centre',
+  'Về trường': 'To school',
+  'Về nhà': 'To home',
+  'Trưa': 'Lunch',
 };

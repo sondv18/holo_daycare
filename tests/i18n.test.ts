@@ -30,7 +30,7 @@ describe('i18n', () => {
   it('has an English translation for every shared label (…_LABELS) and for label tables in the web app', () => {
     const missing = new Set<string>();
     for (const [name, v] of Object.entries(shared)) {
-      if (!name.endsWith('_LABELS') || !v || typeof v !== 'object') continue;
+      if (!(name.endsWith('_LABELS') || name.endsWith('_SHORT')) || !v || typeof v !== 'object') continue;
       for (const label of Object.values(v as Record<string, unknown>)) if (typeof label === 'string' && !(label in EN)) missing.add(label);
     }
     // Bảng nhãn khai trong giao diện (WEEKDAYS, CLASS_STATUS_LABELS, GROUPS…) được dịch qua t(biến)

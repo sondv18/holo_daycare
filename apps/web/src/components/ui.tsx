@@ -148,7 +148,7 @@ const BADGE: Record<string, string> = {
 };
 
 export function Badge({ color = 'slate', children, className }: { color?: string; children: ReactNode; className?: string }) {
-  return <span className={cx('inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold', BADGE[color] ?? BADGE.slate, className)}>{children}</span>;
+  return <span className={cx('inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-semibold', BADGE[color] ?? BADGE.slate, className)}>{children}</span>;
 }
 
 
