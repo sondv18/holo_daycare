@@ -70,7 +70,7 @@ export default function Attendance() {
         subtitle={r ? t('{c} · {s} · giờ đón muộn nhất {h}', { c: r.className, s: t(SESSION_LABELS[r.session]), h: r.pickupEnd }) : undefined}
         actions={
           <>
-            <Select value={classId} onChange={(e) => set('classId', e.target.value)}>
+            <Select className="w-64" value={classId} onChange={(e) => set('classId', e.target.value)}>
               {active.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.code} · {c.name}
@@ -78,7 +78,7 @@ export default function Attendance() {
               ))}
             </Select>
             {r && r.sessions.length > 1 && (
-              <Select value={ses} onChange={(e) => set('session', e.target.value)}>
+              <Select className="w-40" value={ses} onChange={(e) => set('session', e.target.value)}>
                 {r.sessions.map((s) => (
                   <option key={s} value={s}>
                     {t(SESSION_LABELS[s])}
