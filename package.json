@@ -3,7 +3,7 @@
   "version": "0.1.1",
   "private": true,
   "type": "module",
-  "description": "HOLO Daycare - quản lý trường mầm non: lớp theo độ tuổi, hồ sơ trẻ và người đón, điểm danh, đón trả, suất ăn, học phí tháng; chạy trên máy hoặc trên VPS",
+  "description": "HOLO Daycare - quản lý trung tâm bán trú, giữ trẻ sau giờ học: nhóm theo cấp và buổi, hồ sơ trẻ và người đón, điểm danh theo buổi, đưa đón, suất ăn, phí bán trú; chạy trên máy hoặc trên VPS",
   "license": "GPL-3.0-or-later",
   "packageManager": "pnpm@10.34.10",
   "engines": {

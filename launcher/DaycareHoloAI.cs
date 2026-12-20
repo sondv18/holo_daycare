@@ -17,7 +17,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("HOLO Daycare")]
 [assembly: AssemblyProduct("HOLO Daycare")]
-[assembly: AssemblyDescription("Quan ly quan cat toc - GPL-3.0-or-later")]
+[assembly: AssemblyDescription("Quan ly trung tam ban tru, giu tre sau gio hoc - GPL-3.0-or-later")]
 [assembly: AssemblyCopyright("HOLO Daycare contributors - GPL-3.0-or-later")]
 
 namespace DaycareHoloAI
