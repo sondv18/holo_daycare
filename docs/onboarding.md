@@ -147,7 +147,7 @@ pnpm typecheck && pnpm lint && pnpm build
 
 # Trên app đang chạy (Edge hoặc Chrome có sẵn trên máy; tài khoản thử, không dùng dữ liệu thật):
 DC_E2E_URL=http://127.0.0.1:48200 DC_E2E_USER=<chủ> DC_E2E_PASS=<mk> \
-DC_E2E_USER2=<giáo viên> DC_E2E_PASS2=<mk> DC_E2E_USER3=<phụ xe> DC_E2E_PASS3=<mk> \
+DC_E2E_USER2=<quản lý> DC_E2E_PASS2=<mk> ... DC_E2E_USER7=<phụ xe> DC_E2E_PASS7=<mk> \
 DC_E2E_SHOTS=./tour-shots node scripts/tour-e2e.ts
 ```
 
@@ -155,7 +155,10 @@ Kịch bản e2e báo lỗi (thoát mã 1) nếu phần tử `data-tour` của m
 (trừ bước `optional`), nếu tour không hiện popover, hoặc còn lớp phủ sau bước cuối. Với hành trình, nó báo lỗi
 nếu thứ tự màn khác `journeySegments` theo quyền, số "Màn x/y" sai, bộ đếm bước vượt tổng, "Trước" ở đầu màn 2
 không về cuối màn 1, "Bỏ qua" không dừng, "Tiếp tục từ chỗ dừng" mở sai bước, hoặc ❓ > "Từ màn này đến hết" ở màn
-giữa không đi đúng tới hết. Kịch bản chỉ đọc, không ghi dữ liệu. Nên chạy trên dữ liệu mẫu
+giữa không đi đúng tới hết, hoặc tổng "Bước x/y" của một màn đổi giữa chừng. Mỗi màn có bước có điều kiện còn được
+chạy lại bằng ❓ > "Chỉ màn này" khi API trả chậm: bước và bộ đếm phải giống khi đã tải xong. Màn hiện cho vai trò mà
+gọi GET bị từ chối 403 (quyền menu khác quyền máy chủ) cũng là lỗi. Trình duyệt chạy tiếng Việt (`--lang=vi-VN`,
+locale vi-VN, múi giờ Asia/Ho_Chi_Minh); tài khoản thử `DC_E2E_USER`, `DC_E2E_USER2` … `DC_E2E_USER9`. Kịch bản chỉ đọc, không ghi dữ liệu. Nên chạy trên dữ liệu mẫu
 (`node scripts/seed-demo.mjs`) vào một ngày trong tuần để có nhóm, trẻ, điểm danh, chuyến xe cho các bước có điều kiện.
 
 ## Chép sang app HOLO khác
@@ -181,6 +184,10 @@ thứ tự hành trình) và `scripts/tour-e2e.ts` (sửa khóa localStorage `ho
 8. `data-tour` cho các màn có tour.
 
 ## Giới hạn hiện tại
+
+- Bước đầu của màn có bước có điều kiện phải chờ dữ liệu: trang chỉ gắn `data-tour` của bước đầu khi dữ liệu đã tải
+  (`data-tour={sẵn sàng ? 'x' : undefined}`; Trẻ, Điểm danh, Suất ăn, Báo cáo; Đưa đón gắn cả trạng thái trống), nếu
+  không bấm ❓ lúc đang tải sẽ bỏ sớm bước có điều kiện và hiện "Xong" quá sớm. Màn mới thêm tour phải làm theo.
 
 - Trạng thái lưu theo máy: đổi máy/trình duyệt thì hành trình hiện lại và mất chỗ dừng (chấp nhận được, không sửa server).
 - Chưa có tour cho Thu chi, Tiền lương, Nhật ký (ngoài hành trình chính); nút ❓ ở các màn đó mở trang Hướng dẫn.
