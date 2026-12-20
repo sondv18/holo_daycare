@@ -15,7 +15,7 @@ import {
 } from '@daycare/shared';
 import { api } from '../lib/api.ts';
 import { t } from '../lib/i18n.ts';
-import { fmtDate, fmtVnd } from '../lib/format.ts';
+import { fmtDate, fmtVnd, todayIso } from '../lib/format.ts';
 import { newKey } from '../lib/live.ts';
 import { printUrl } from '../lib/print.ts';
 import { useApp } from '../lib/store.ts';
@@ -31,7 +31,8 @@ export interface ChildFeesDto {
   totals: { charged: number; paid: number; refunded: number; balance: number };
 }
 
-const thisPeriod = () => new Date().toISOString().slice(0, 7);
+// Kỳ tháng theo giờ máy (toISOString là giờ UTC: trước 7:00 sáng mùng 1 giờ VN ra tháng trước)
+const thisPeriod = () => todayIso().slice(0, 7);
 
 export function ChildFees({ childId }: { childId: string }) {
   const can = useApp((s) => s.can);
