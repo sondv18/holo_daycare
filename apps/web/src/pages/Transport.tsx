@@ -25,7 +25,7 @@ import { api } from '../lib/api.ts';
 import { t, tMsg } from '../lib/i18n.ts';
 import { fmtTime, todayIso } from '../lib/format.ts';
 import { useApp } from '../lib/store.ts';
-import { Badge, Button, Card, Empty, Field, Input, Loading, Modal, PageHeader, Select, Switch, Tabs } from '../components/ui.tsx';
+import { Badge, Button, Card, Empty, Field, Input, Loading, Modal, PageHeader, Select, Switch, Tabs, TimeInput } from '../components/ui.tsx';
 import { Avatar, ReasonDialog, useAct, useCatalog } from '../components/kids.tsx';
 
 const RIDER_COLORS: Record<TripRiderState, string> = { waiting: 'slate', boarded: 'amber', alighted: 'emerald', missed: 'red', returned: 'violet' };
@@ -407,7 +407,7 @@ function RouteForm({ r, onClose }: { r: RouteDto | null; onClose: () => void }) 
           </Select>
         </Field>
         <Field label={t('Giờ xe chạy')}>
-          <Input type="time" value={f.departAt} onChange={(e) => set({ departAt: e.target.value })} />
+          <TimeInput value={f.departAt} onChange={(v) => set({ departAt: v })} />
         </Field>
         <Field label={t('Biển số xe')}>
           <Input value={f.vehicle} onChange={(e) => set({ vehicle: e.target.value })} />
@@ -442,7 +442,7 @@ function RouteForm({ r, onClose }: { r: RouteDto | null; onClose: () => void }) 
         <div className="space-y-2">
           {f.stops.map((s, i) => (
             <div key={i} className="flex gap-2">
-              <Input type="time" className="w-32" value={s.time} onChange={(e) => set({ stops: f.stops.map((x, j) => (j === i ? { ...x, time: e.target.value } : x)) })} />
+              <TimeInput className="w-32" value={s.time} onChange={(v) => set({ stops: f.stops.map((x, j) => (j === i ? { ...x, time: v } : x)) })} />
               <Input placeholder={t('Tên điểm, ví dụ Trường TH Kim Đồng cổng chính')} value={s.name} onChange={(e) => set({ stops: f.stops.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)) })} />
               <Button variant="ghost" size="sm" onClick={() => set({ stops: f.stops.filter((_, j) => j !== i) })}>
                 {t('Bỏ')}
