@@ -22,6 +22,10 @@ describe('file phát hành', () => {
       for (const p of pins) expect(p, f).toBe(major);
     }
   });
+  it('deploy/Caddyfile không nhắc bảng xoay tua của khuôn Salon', () => {
+    expect(read('deploy/Caddyfile')).not.toMatch(/xoay tua/i);
+    expect(read('deploy/Caddyfile')).toContain('# Màn hình cập nhật tức thời (SSE)');
+  });
   it('mô tả launcher và package.json nói về trung tâm bán trú', () => {
     expect(read('launcher/DaycareHoloAI.cs')).toMatch(/AssemblyDescription\("Quan ly trung tam ban tru/);
     expect(JSON.parse(read('package.json')).description).toMatch(/trung tâm bán trú/);
