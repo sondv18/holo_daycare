@@ -14,6 +14,14 @@ describe('file phát hành', () => {
   it.each(files)('%s không còn tên ngành của khuôn', (f) => {
     expect(read(f)).not.toMatch(/salon|c[aắ]t t[oó]c|m[aầ]m non|preschool/i);
   });
+  it('ví dụ ghim phiên bản cùng dòng với package.json (không sót 0.2 / 0.2.1 của khuôn)', () => {
+    const major = (JSON.parse(read('package.json')).version as string).split('.').slice(0, 2).join('.');
+    for (const f of ['deploy/.env.example', 'docs/04-cai-dat-vps.md']) {
+      const pins = [...read(f).matchAll(/vd\. (\d+\.\d+)|`(\d+\.\d+)(?:\.\d+)?` \//g)].map((m) => m[1] ?? m[2]);
+      expect(pins.length, f).toBeGreaterThan(0);
+      for (const p of pins) expect(p, f).toBe(major);
+    }
+  });
   it('mô tả launcher và package.json nói về trung tâm bán trú', () => {
     expect(read('launcher/DaycareHoloAI.cs')).toMatch(/AssemblyDescription\("Quan ly trung tam ban tru/);
     expect(JSON.parse(read('package.json')).description).toMatch(/trung tâm bán trú/);
