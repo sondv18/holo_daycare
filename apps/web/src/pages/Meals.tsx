@@ -14,11 +14,15 @@ const WEEKDAYS = ['Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sá
 
 export default function Meals() {
   const [tab, setTab] = useState<'day' | 'menu'>('day');
+  // Hướng dẫn: thẻ chỉ mang data-tour khi số suất hôm nay đã tải (cùng truy vấn với MealDay), để bấm ❓ lúc đang tải
+  // vẫn đếm đúng các bước có điều kiện (tổng suất, cảnh báo dị ứng).
+  const today = todayIso();
+  const ready = useQuery({ queryKey: ['meals', today], queryFn: () => api.get<MealDayDto>(`/meals?day=${today}`) }).data;
   return (
     <div>
       <PageHeader title={t('Suất ăn')} subtitle={t('Số suất tính theo điểm danh và báo nghỉ trước giờ chốt.')} />
       <Tabs
-        tour="meals-tabs"
+        tour={ready ? 'meals-tabs' : undefined}
         value={tab}
         onChange={setTab}
         items={[

@@ -12,8 +12,10 @@ import { LoginPage } from './pages/Login.tsx';
 import { useLive } from './lib/live.ts';
 import { OnboardingProvider } from './onboarding/index.ts';
 import { SetupPage } from './pages/Setup.tsx';
+// Tổng quan tải cùng ứng dụng (không lazy): bấm ❓ ngay khi mở app thì danh sách việc cần làm đã có trên màn hình,
+// tour Chào mừng đếm đúng "Bước x/y" từ đầu.
+import Dashboard from './pages/Dashboard.tsx';
 
-const Dashboard = lazy(() => import('./pages/Dashboard.tsx'));
 const Attendance = lazy(() => import('./pages/Attendance.tsx'));
 const Transport = lazy(() => import('./pages/Transport.tsx'));
 const Meals = lazy(() => import('./pages/Meals.tsx'));

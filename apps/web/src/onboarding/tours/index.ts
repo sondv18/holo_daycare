@@ -150,18 +150,19 @@ const classes: TourDef = {
   perms: ['class.view'],
   steps: [
     {
-      target: 'classes-add',
-      route: '/classes',
-      optional: true,
-      title: 'Thêm nhóm',
-      body: 'Mỗi nhóm thuộc một kỳ, một cấp (tiểu học, THCS) và có buổi trưa, chiều hoặc cả ngày. Chọn cô phụ trách và sĩ số tối đa.',
-      side: 'bottom',
-    },
-    {
+      // Bước đầu màn bắt buộc (cả màn chỉ vẽ khi danh sách nhóm đã tải): nút Thêm nhóm có điều kiện đứng sau, để bấm ❓
+      // lúc đang tải không bỏ sớm.
       target: 'classes-filter',
       route: '/classes',
       title: 'Lọc nhóm',
       body: 'Lọc theo năm học / kỳ, xem cả nhóm đã đóng khi cần.',
+      side: 'bottom',
+    },
+    {
+      target: 'classes-add',
+      optional: true,
+      title: 'Thêm nhóm',
+      body: 'Mỗi nhóm thuộc một kỳ, một cấp (tiểu học, THCS) và có buổi trưa, chiều hoặc cả ngày. Chọn cô phụ trách và sĩ số tối đa.',
       side: 'bottom',
     },
     {
@@ -183,18 +184,19 @@ const children: TourDef = {
   perms: ['child.view'],
   steps: [
     {
-      target: 'children-add',
-      route: '/children',
-      optional: true,
-      title: 'Thêm trẻ',
-      body: 'Nhập tên, trường và lớp đang học, gói gửi theo tháng hoặc theo buổi, các ngày gửi trong tuần, dị ứng và lưu ý sức khỏe.',
-      side: 'bottom',
-    },
-    {
+      // Bước đầu màn: ô lọc chỉ mang data-tour khi danh sách đã tải xong, nên bấm ❓ lúc đang tải vẫn chờ dữ liệu
+      // rồi mới tính các bước có điều kiện (Thêm trẻ theo quyền, Hồ sơ trẻ khi có trẻ).
       target: 'children-filter',
       route: '/children',
       title: 'Tìm trẻ',
       body: 'Tìm theo tên, mã, trường hoặc tên / số điện thoại phụ huynh; lọc theo trạng thái và nhóm.',
+      side: 'bottom',
+    },
+    {
+      target: 'children-add',
+      optional: true,
+      title: 'Thêm trẻ',
+      body: 'Nhập tên, trường và lớp đang học, gói gửi theo tháng hoặc theo buổi, các ngày gửi trong tuần, dị ứng và lưu ý sức khỏe.',
       side: 'bottom',
     },
     {
@@ -216,6 +218,8 @@ const attendance: TourDef = {
   perms: ['attendance.mark'],
   steps: [
     {
+      // Bước đầu màn: ô chọn nhóm chỉ mang data-tour khi đã tải danh sách điểm danh (hoặc chưa có nhóm nào),
+      // nên bấm ❓ lúc đang tải vẫn chờ dữ liệu rồi mới tính hai bước có điều kiện phía sau.
       target: 'attendance-class',
       route: '/attendance',
       title: 'Chọn nhóm, buổi, ngày',
@@ -280,6 +284,7 @@ const meals: TourDef = {
   perms: ['meal.view'],
   steps: [
     {
+      // Bước đầu màn: thẻ chỉ mang data-tour khi số suất hôm nay đã tải (chờ dữ liệu trước khi tính bước có điều kiện).
       target: 'meals-tabs',
       route: '/meals',
       title: 'Suất ăn trong ngày, thực đơn tuần',
@@ -342,6 +347,7 @@ const reports: TourDef = {
   perms: ['report.view'],
   steps: [
     {
+      // Bước đầu màn: bộ lọc chỉ mang data-tour khi báo cáo đã tải (chờ dữ liệu trước khi tính bước có điều kiện).
       target: 'reports-filter',
       route: '/dashboard',
       title: 'Chọn kỳ báo cáo',
