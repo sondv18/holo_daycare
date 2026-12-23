@@ -1,6 +1,6 @@
 ; SPDX-License-Identifier: GPL-3.0-or-later
 ; Bộ cài HOLO Daycare - cài theo người dùng (không cần quyền Administrator)
-; Build: makensis /DVERSION=0.1.4 /DSRCDIR=..\release\DaycareHoloAI /DOUTFILE=..\release\DaycareHoloAI-0.1.4-Setup.exe DaycareHoloAI.nsi
+; Build: makensis /DVERSION=0.1.5 /DSRCDIR=..\release\DaycareHoloAI /DOUTFILE=..\release\DaycareHoloAI-0.1.5-Setup.exe DaycareHoloAI.nsi
 Unicode true
 ManifestDPIAware true
 RequestExecutionLevel user
