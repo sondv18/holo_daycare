@@ -1,6 +1,6 @@
 {
   "name": "holo-daycare",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "private": true,
   "type": "module",
   "description": "HOLO Daycare - quản lý trung tâm bán trú, giữ trẻ sau giờ học: nhóm theo cấp và buổi, hồ sơ trẻ và người đón, điểm danh theo buổi, đưa đón, suất ăn, phí bán trú; chạy trên máy hoặc trên VPS",
